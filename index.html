@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi novia?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Corazones cayendo */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4b6e;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Sobre */
+    .envelope {
+      position: relative;
+      width: 200px;
+      height: 120px;
+      background: #ffb6c1;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ff8fa3;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      transition: transform 0.5s;
+      transform-origin: top;
+    }
+
+    .envelope.open::before {
+      transform: rotateX(180deg);
+    }
+
+    /* Carta responsive */
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 90%;
+      max-width: 300px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.5s ease;
+      z-index: 2;
+      height: auto;
+    }
+
+    .letter.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter img {
+      width: 70%;
+      max-width: 150px;
+      height: auto;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+
+    .letter h2 {
+      margin-top: 15px;
+      font-size: 1.4em;
+      color: #ff4b6e;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background-color: #ff4b6e;
+      color: white;
+    }
+
+    .no {
+      background-color: #ccc;
+      color: #333;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope"></div>
+
+  <div class="letter" id="letter">
+    <!-- Imagen desde el link proporcionado -->
+    <img src="https://i.pinimg.com/736x/d0/4d/f8/d04df81245b7d584e6c27f4f53f052bf.jpg" alt="Imagen linda">
+    <h2>¿Quieres ser mi novia?</h2>
+    <div class="buttons">
+      <button class="yes" onclick="respuesta('sí')">Sí 💖</button>
+      <button class="no" onclick="respuesta('no')">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    // Animación de corazones cayendo
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(crearCorazon, 300);
+
+    // Abrir sobre
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("open");
+      setTimeout(() => {
+        letter.classList.add("show");
+      }, 600);
+    });
+
+    function respuesta(opcion) {
+      if (opcion === "sí") {
+        alert("💘 ¡Sabía que dirías que sí! 💘");
+      } else {
+        alert("😢 Oh... igual te quiero 💔");
+      }
+    }
+  </script>
+</body>
+</html>
