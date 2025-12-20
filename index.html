@@ -19,6 +19,8 @@
 body{
   background:#f5f5f5;
   overflow-x:hidden;
+  overflow-y:hidden; /* Deshabilita scroll vertical */
+  touch-action: pan-x; /* Permite solo desplazamiento horizontal en móviles */
 }
 
 /* ===== HEADER ===== */
@@ -81,13 +83,16 @@ body{
   border-radius:8px;
   margin:10px;
   padding:14px;
+  overflow-y:hidden; /* Evita scroll vertical en contenedor */
 }
 
 .pages{
   display:flex;
   width:300%;
   transition:.3s;
+  overflow-x:hidden; /* Evita scroll horizontal accidental */
 }
+
 .page{
   width:100%;
 }
@@ -215,8 +220,6 @@ body{
     <li><i class="material-icons">edit_note</i>Escolarización</li>
     <li><i class="material-icons">report</i>Denunciar contido</li>
   </ul>
-
-  </div>
 </div>
 
 <div class="overlay" id="overlay"></div>
@@ -287,8 +290,8 @@ body{
       </div>
     </div>
 
-    <div class="page">Contenido 2ª Evaluación</div>
-    <div class="page">Contenido 3ª Evaluación</div>
+    <div class="page"></div>
+    <div class="page"></div>
 
   </div>
 </div>
@@ -301,6 +304,9 @@ function goPage(n){
     t.classList.toggle('active', i===n);
   });
 }
+
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
 
 function openDrawer(){
   drawer.classList.add('open');
