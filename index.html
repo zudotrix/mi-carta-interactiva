@@ -18,9 +18,8 @@
 
 body{
   background:#f5f5f5;
-  overflow-x:hidden;
-  overflow-y:hidden; /* Deshabilita scroll vertical */
-  touch-action: pan-x; /* Permite solo desplazamiento horizontal en móviles */
+  overflow:hidden; /* ⚡ Bloquea scroll vertical y horizontal */
+  touch-action: none; /* ⚡ Deshabilita gestos táctiles */
 }
 
 /* ===== HEADER ===== */
@@ -83,14 +82,14 @@ body{
   border-radius:8px;
   margin:10px;
   padding:14px;
-  overflow-y:hidden; /* Evita scroll vertical en contenedor */
+  overflow:hidden; /* ⚡ Bloquea scroll */
 }
 
 .pages{
   display:flex;
   width:300%;
   transition:.3s;
-  overflow-x:hidden; /* Evita scroll horizontal accidental */
+  overflow:hidden; /* ⚡ Bloquea scroll horizontal */
 }
 
 .page{
@@ -317,6 +316,11 @@ overlay.onclick = () => {
   drawer.classList.remove('open');
   overlay.classList.remove('show');
 };
+
+/* ⚡ Evitar cualquier desplazamiento táctil */
+document.addEventListener('touchmove', function(e){
+  e.preventDefault();
+}, { passive: false });
 </script>
 
 </body>
