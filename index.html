@@ -1,180 +1,317 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¿Quieres ser mi novia?</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: "Poppins", sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cualificacións</title>
 
-    /* Corazones cayendo */
-    .heart {
-      position: fixed;
-      top: -10px;
-      color: #ff4b6e;
-      font-size: 20px;
-      animation: fall 5s linear infinite;
-      opacity: 0.8;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-    @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-    }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Roboto,Arial,sans-serif;
+}
 
-    /* Sobre */
-    .envelope {
-      position: relative;
-      width: 200px;
-      height: 120px;
-      background: #ffb6c1;
-      cursor: pointer;
-      transition: transform 0.3s;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      border-radius: 10px;
-    }
+body{
+  background:#f5f5f5;
+  overflow-x:hidden;
+}
 
-    .envelope::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #ff8fa3;
-      clip-path: polygon(0 0, 100% 0, 50% 50%);
-      border-top-left-radius: 10px;
-      border-top-right-radius: 10px;
-      transition: transform 0.5s;
-      transform-origin: top;
-    }
+/* ===== HEADER ===== */
+.header{
+  background:#0b78b9;
+  color:#fff;
+}
+.header-top{
+  display:flex;
+  align-items:center;
+  padding:14px;
+}
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+}
+.header-text{
+  flex:1;
+  text-align:center;
+}
+.header-text h1{
+  font-size:20px;
+  font-weight:500;
+}
+.header-text p{
+  font-size:13px;
+  opacity:.9;
+}
 
-    .envelope.open::before {
-      transform: rotateX(180deg);
-    }
+/* ===== TABS ===== */
+.tabs{
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+.tabs span{
+  font-size:14px;
+  opacity:.6;
+  cursor:pointer;
+  position:relative;
+}
+.tabs .active{
+  opacity:1;
+}
+.tabs .active::after{
+  content:'';
+  width:6px;
+  height:6px;
+  background:#fff;
+  border-radius:50%;
+  position:absolute;
+  bottom:-6px;
+  left:50%;
+  transform:translateX(-50%);
+}
 
-    /* Carta responsive */
-    .letter {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      width: 90%;
-      max-width: 300px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      padding: 20px;
-      transition: transform 0.5s ease;
-      z-index: 2;
-      height: auto;
-    }
+/* ===== CONTENT ===== */
+.container{
+  background:#fff;
+  border-radius:8px;
+  margin:10px;
+  padding:14px;
+}
 
-    .letter.show {
-      transform: translate(-50%, -50%) scale(1);
-    }
+.pages{
+  display:flex;
+  width:300%;
+  transition:.3s;
+}
+.page{
+  width:100%;
+}
 
-    .letter img {
-      width: 70%;
-      max-width: 150px;
-      height: auto;
-      margin-top: 10px;
-      border-radius: 10px;
-    }
+/* ===== SUBJECT ===== */
+.subject{
+  margin-bottom:22px;
+}
+.subject-title{
+  font-size:14px;
+  margin-bottom:6px;
+}
+.grade{
+  text-align:right;
+  font-size:13px;
+  margin-bottom:6px;
+}
 
-    .letter h2 {
-      margin-top: 15px;
-      font-size: 1.4em;
-      color: #ff4b6e;
-    }
+.suf{color:#d1b000;}
+.ben{color:#d1b000;}
+.not{color:#0b78b9;}
 
-    .buttons {
-      margin-top: 20px;
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+.progress{
+  height:6px;
+  background:#e0e0e0;
+  border-radius:4px;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+}
+.yellow{background:#d1b000;}
+.blue{background:#0b78b9;}
 
-    button {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 8px;
-      font-size: 1em;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
+/* ===== DRAWER ===== */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-280px;
+  width:280px;
+  height:100%;
+  background:#fff;
+  box-shadow:2px 0 8px rgba(0,0,0,.3);
+  transition:.3s;
+  z-index:1000;
+}
+.drawer.open{left:0;}
 
-    button:hover {
-      transform: scale(1.1);
-    }
+.drawer-header{
+  background:#0b78b9;
+  color:#fff;
+  padding:20px;
+}
+.avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#fff;
+  margin-bottom:10px;
+}
+.drawer-header h3{
+  font-size:16px;
+  font-weight:500;
+}
+.drawer-header p{
+  font-size:13px;
+  opacity:.9;
+}
 
-    .yes {
-      background-color: #ff4b6e;
-      color: white;
-    }
+.drawer ul{
+  list-style:none;
+  padding:10px;
+}
+.drawer li{
+  display:flex;
+  align-items:center;
+  padding:12px;
+  font-size:15px;
+}
+.drawer li i{
+  margin-right:20px;
+  color:#9e9e9e;
+}
 
-    .no {
-      background-color: #ccc;
-      color: #333;
-    }
+/* ===== OVERLAY ===== */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.3);
+  display:none;
+  z-index:999;
+}
+.overlay.show{display:block;}
 
-  </style>
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px){
+  .subject-title{font-size:13px;}
+  .grade{font-size:12px;}
+}
+</style>
 </head>
-<body>
-  <div class="envelope" id="envelope"></div>
 
-  <div class="letter" id="letter">
-    <!-- Imagen desde el link proporcionado -->
-    <img src="https://i.pinimg.com/736x/d0/4d/f8/d04df81245b7d584e6c27f4f53f052bf.jpg" alt="Imagen linda">
-    <h2>¿Quieres ser mi novia?</h2>
-    <div class="buttons">
-      <button class="yes" onclick="respuesta('sí')">Sí 💖</button>
-      <button class="no" onclick="respuesta('no')">No 😢</button>
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="avatar"></div>
+    <h3>Zoilo Santiago Pidre</h3>
+    <p>1º Instalacións frigoríficas e de climatización A</p>
+  </div>
+  <ul>
+    <li><i class="material-icons">description</i>Cualificacións</li>
+    <li><i class="material-icons">event_busy</i>Faltas</li>
+    <li><i class="material-icons">notifications</i>Avisos e incidencias</li>
+    <li><i class="material-icons">schedule</i>Horarios</li>
+    <li><i class="material-icons">school</i>O centro</li>
+    <li><i class="material-icons">calendar_today</i>Calendario</li>
+    <li><i class="material-icons">message</i>Mensaxería</li>
+    <li><i class="material-icons">people</i>Titorías</li>
+    <li><i class="material-icons">directions_bus</i>Transporte</li>
+    <li><i class="material-icons">edit_note</i>Escolarización</li>
+    <li><i class="material-icons">report</i>Denunciar contido</li>
+  </ul>
+
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <span class="material-icons menu-btn" onclick="openDrawer()">menu</span>
+    <div class="header-text">
+      <h1>Cualificacións</h1>
+      <p>1º Instalacións frigoríficas e de climatización A - Zoilo</p>
     </div>
   </div>
+  <div class="tabs">
+    <span class="active" onclick="goPage(0)">1ª Ava.</span>
+    <span onclick="goPage(1)">2ª Ava.</span>
+    <span onclick="goPage(2)">3ª Ava.</span>
+    <span>Final</span>
+  </div>
+</div>
 
-  <script>
-    // Animación de corazones cayendo
-    function crearCorazon() {
-      const heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.textContent = "💖";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 5000);
-    }
-    setInterval(crearCorazon, 300);
+<!-- CONTENT -->
+<div class="container">
+  <div class="pages" id="pages">
 
-    // Abrir sobre
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
-    envelope.addEventListener("click", () => {
-      envelope.classList.add("open");
-      setTimeout(() => {
-        letter.classList.add("show");
-      }, 600);
-    });
+    <!-- 1ª Evaluación -->
+    <div class="page">
+      <div class="subject">
+        <div class="subject-title">Configuración de instalacións de frío e climatización</div>
+        <div class="grade suf">Suficiente - 5</div>
+        <div class="progress"><div class="fill yellow" style="width:50%"></div></div>
+      </div>
 
-    function respuesta(opcion) {
-      if (opcion === "sí") {
-        alert("💘 ¡Sabía que dirías que sí! 💘");
-      } else {
-        alert("😢 Oh... igual te quiero 💔");
-      }
-    }
-  </script>
+      <div class="subject">
+        <div class="subject-title">Inglés profesional (GM)</div>
+        <div class="grade not">Notable - 7</div>
+        <div class="progress"><div class="fill blue" style="width:70%"></div></div>
+      </div>
+
+      <div class="subject">
+        <div class="subject-title">Instalacións eléctricas e automatismos</div>
+        <div class="grade suf">Suficiente - 5</div>
+        <div class="progress"><div class="fill yellow" style="width:50%"></div></div>
+      </div>
+
+      <div class="subject">
+        <div class="subject-title">Itinerario persoal para a empregabilidade I</div>
+        <div class="grade ben">Ben - 6</div>
+        <div class="progress"><div class="fill yellow" style="width:60%"></div></div>
+      </div>
+
+      <div class="subject">
+        <div class="subject-title">Máquinas e equipamentos térmicos</div>
+        <div class="grade suf">Suficiente - 5</div>
+        <div class="progress"><div class="fill yellow" style="width:50%"></div></div>
+      </div>
+
+      <div class="subject">
+        <div class="subject-title">Sostibilidade aplicada ao sistema produtivo</div>
+        <div class="grade ben">Ben - 6</div>
+        <div class="progress"><div class="fill yellow" style="width:60%"></div></div>
+      </div>
+
+      <div class="subject">
+        <div class="subject-title">Técnicas de montaxe de instalacións</div>
+        <div class="grade suf">Suficiente - 5</div>
+        <div class="progress"><div class="fill yellow" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <div class="page">Contenido 2ª Evaluación</div>
+    <div class="page">Contenido 3ª Evaluación</div>
+
+  </div>
+</div>
+
+<script>
+function goPage(n){
+  document.getElementById('pages').style.transform =
+    `translateX(-${n*100}%)`;
+  document.querySelectorAll('.tabs span').forEach((t,i)=>{
+    t.classList.toggle('active', i===n);
+  });
+}
+
+function openDrawer(){
+  drawer.classList.add('open');
+  overlay.classList.add('show');
+}
+
+overlay.onclick = () => {
+  drawer.classList.remove('open');
+  overlay.classList.remove('show');
+};
+</script>
+
 </body>
 </html>
